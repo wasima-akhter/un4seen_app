@@ -81,6 +81,11 @@ flutter_launcher_icons:
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
+dependency_overrides:
+  # path_provider_foundation 2.6.0+ uses FFI which fails to load objective_c.framework
+  # on iOS Simulator (DOBJC_initializeApi error). Pin to last Method Channel version.
+  path_provider_foundation: 2.5.1
+
 # The following section is specific to Flutter packages.
 flutter:
 

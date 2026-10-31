@@ -94,7 +94,8 @@ class CustomNetworkImage extends StatelessWidget {
                             _buildFallbackWidget(),
                       )
                     : CachedNetworkImage(
-                        imageUrl: imageUrl,
+                        imageUrl: imageUrl.trim(),
+                        cacheKey: imageUrl.trim(),
                         fit: BoxFit.cover,
                         placeholder: (context, url) => const Center(
                           child: CircularProgressIndicator(color: Colors.white),
@@ -171,13 +172,8 @@ class CustomNetworkImage extends StatelessWidget {
               ),
             )
           : CachedNetworkImage(
-              imageUrl: imageUrl,
-              memCacheHeight: (height != null && height!.isFinite)
-                  ? height!.toInt()
-                  : 300,
-              memCacheWidth: (width != null && width!.isFinite)
-                  ? width!.toInt()
-                  : 300,
+              imageUrl: trimmedUrl,
+              cacheKey: trimmedUrl,
               imageBuilder: (context, imageProvider) {
                 return Container(
                   height: height,

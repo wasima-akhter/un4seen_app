@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:get/get.dart';
 import 'package:un4seen/firebase_options.dart';
 import 'package:un4seen/src/core/services/notification_service.dart';
@@ -38,6 +39,9 @@ void main() async {
   print(token);
   final storage = await LocalStorageService().init();
   Get.put(storage, permanent: true);
+
+  // Clear stale image cache (remove after one release cycle)
+  await DefaultCacheManager().emptyCache();
 
   // Initialize Socket Service globally
   final socketService = Get.put(SocketService(), permanent: true);
