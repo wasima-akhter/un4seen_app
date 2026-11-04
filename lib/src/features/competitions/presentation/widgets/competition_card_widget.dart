@@ -176,6 +176,28 @@ class _CompetitionCardWidgetState extends State<CompetitionCardWidget> {
                     ),
                     space8W,
                     CustomText(dateDisplay, color: Colors.white, fontSize: 12),
+                    const Spacer(),
+                    GestureDetector(
+                      onTap: () => context.push(AppRoutes.competitionRules),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.gavel_outlined,
+                            color: Colors.white70,
+                            size: 13,
+                          ),
+                          SizedBox(width: 4),
+                          CustomText(
+                            "Rules & Terms",
+                            color: Colors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            decoration: TextDecoration.underline,
+                          ),
+                        ],
+                      ),
+                    ),
                   ],
                 ),
                 // if (isVoting)

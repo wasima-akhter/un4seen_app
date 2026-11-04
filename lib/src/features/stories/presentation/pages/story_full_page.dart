@@ -275,6 +275,80 @@ class _StoryFullPageState extends State<StoryFullPage>
                               ),
                             ),
                           ),
+                        if (!story.isOwnStory)
+                          PopupMenuButton<String>(
+                            icon: Container(
+                              margin: const EdgeInsets.only(right: 8),
+                              padding: const EdgeInsets.all(6),
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: AppColors.kPrimaryDarkColor2,
+                              ),
+                              child: const Icon(
+                                Icons.more_vert,
+                                color: Colors.white,
+                                size: 18,
+                              ),
+                            ),
+                            onOpened: () => controller.pauseStory(),
+                            onCanceled: () => controller.resumeStory(),
+                            onSelected: (value) {
+                              if (value == 'report') {
+                                controller.pauseStory();
+                                UgcModerationHelper.showReportDialog(
+                                  context,
+                                  contentId: story.id,
+                                  contentType: 'Story',
+                                  authorName: story.user.fullName,
+                                );
+                              } else if (value == 'block') {
+                                controller.pauseStory();
+                                UgcModerationHelper.showBlockUserDialog(
+                                  context,
+                                  userId: story.user.id,
+                                  userName: story.user.fullName,
+                                  onBlocked: () {
+                                    controller.nextStory();
+                                  },
+                                );
+                              }
+                            },
+                            itemBuilder: (ctx) => [
+                              const PopupMenuItem(
+                                value: 'report',
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.flag_outlined,
+                                      size: 18,
+                                      color: Colors.black87,
+                                    ),
+                                    SizedBox(width: 8),
+                                    Text('Report Story'),
+                                  ],
+                                ),
+                              ),
+                              const PopupMenuItem(
+                                value: 'block',
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.block,
+                                      size: 18,
+                                      color: AppColors.kRedColor,
+                                    ),
+                                    SizedBox(width: 8),
+                                    Text(
+                                      'Block User',
+                                      style: TextStyle(
+                                        color: AppColors.kRedColor,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
                         ButtonTapWidget(
                           onTap: () {
                             controller.closeStoryViewer();

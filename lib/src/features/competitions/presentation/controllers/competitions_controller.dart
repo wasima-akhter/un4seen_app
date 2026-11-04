@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart' as dio;
 import 'package:get/get.dart';
 import '../../../../core/services/api_service.dart';
+import '../../../../core/services/local_storage_service.dart';
 import '../../../../core/widgets/custom_snackbar.dart';
 import '../../data/models/competition_model.dart';
 import '../../data/models/competition_entry_model.dart';
@@ -58,8 +59,12 @@ class CompetitionsController extends GetxController {
       final res = await _api.get('/competitions/gallery/$compId');
       if (res.data['success'] == true) {
         final data = res.data['data'] as List;
+        final blockedIds = Get.find<LocalStorageService>().blockedUserIds;
         entries.assignAll(
-          data.map((e) => CompetitionEntryModel.fromJson(e)).toList(),
+          data
+              .map((e) => CompetitionEntryModel.fromJson(e))
+              .where((e) => !blockedIds.contains(e.user.id))
+              .toList(),
         );
       }
     } catch (e) {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:un4seen/src/features/profile/presentation/widgets/profile_header_widget.dart';
 import 'package:un4seen/src/features/profile/data/models/user_profile_model.dart';
 import '../../../../core/core_export.dart';
@@ -29,7 +30,68 @@ class MemberDetailsPage extends StatelessWidget {
     const Color highlightBlue = AppColors.kPrimaryColor;
 
     return Scaffold(
-      appBar: AppBar(title: Text(AppStaticStrings.details.tr)),
+      appBar: AppBar(
+        title: Text(AppStaticStrings.details.tr),
+        actions: [
+          Obx(() {
+            final user = controller.targetMemberDetails.value;
+            if (user == null || user.id == controller.userProfile.value.id) {
+              return const SizedBox.shrink();
+            }
+            return PopupMenuButton<String>(
+              icon: const Icon(Icons.more_vert),
+              onSelected: (value) {
+                if (value == 'report') {
+                  UgcModerationHelper.showReportDialog(
+                    context,
+                    contentId: user.id ?? '',
+                    contentType: 'Member Profile',
+                    authorName: user.fullName ?? '',
+                  );
+                } else if (value == 'block') {
+                  UgcModerationHelper.showBlockUserDialog(
+                    context,
+                    userId: user.id ?? '',
+                    userName: user.fullName ?? 'Member',
+                    onBlocked: () {
+                      context.pop();
+                    },
+                  );
+                }
+              },
+              itemBuilder: (context) => [
+                const PopupMenuItem(
+                  value: 'report',
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.flag_outlined,
+                        size: 18,
+                        color: Colors.black87,
+                      ),
+                      SizedBox(width: 8),
+                      Text('Report Member'),
+                    ],
+                  ),
+                ),
+                const PopupMenuItem(
+                  value: 'block',
+                  child: Row(
+                    children: [
+                      Icon(Icons.block, size: 18, color: AppColors.kRedColor),
+                      SizedBox(width: 8),
+                      Text(
+                        'Block Member',
+                        style: TextStyle(color: AppColors.kRedColor),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            );
+          }),
+        ],
+      ),
       body: SafeArea(
         child: Obx(() {
           // 1. Show loading state

@@ -5,10 +5,11 @@ import 'package:un4seen/src/core/utils/app_strings.dart';
 import 'package:un4seen/src/features/bike_profiles/bike_profiles_export.dart';
 import 'package:un4seen/src/features/bike_profiles/presentation/pages/members_page.dart';
 import 'package:un4seen/src/features/chat/presentation/pages/search_chat_page.dart';
-import 'package:un4seen/src/features/competitions/presentation/pages/entries_gallery_page.dart';
+import 'package:un4seen/src/features/competitions/competitions_export.dart';
 import 'package:un4seen/src/features/home/presentation/pages/notification_page.dart';
 import '../../features/auth/presentation/pages/splash_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
+import '../../features/competitions/presentation/pages/entries_gallery_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import 'app_routes.dart';
 
@@ -126,7 +127,7 @@ class AppRouter {
         name: 'orders',
         builder: (context, state) => const OrdersPage(),
       ),
-     
+
       GoRoute(
         path: AppRoutes.savedStories,
         name: 'savedStories',
@@ -196,6 +197,11 @@ class AppRouter {
         path: AppRoutes.termsAndConditions,
         name: 'termsAndConditions',
         builder: (context, state) => const TermsAndConditionsPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.competitionRules,
+        name: 'competitionRules',
+        builder: (context, state) => const CompetitionRulesPage(),
       ),
       GoRoute(
         path: AppRoutes.myBikeProfile,

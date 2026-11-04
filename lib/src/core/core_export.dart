@@ -7,6 +7,7 @@ export 'utils/app_constants.dart';
 export 'utils/app_strings.dart';
 export 'utils/app_images.dart';
 export 'utils/clipboard_utils.dart';
+export 'utils/ugc_moderation_helper.dart';
 
 // Widgets
 export 'widgets/custom_text.dart';

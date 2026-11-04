@@ -439,6 +439,13 @@ class AppStaticStrings {
   static const String designNameHint = 'e.g., Flame Thunder, Neon Storm...';
   static const String submitEntry = 'Submit Entry';
   static const String entriesGallery = 'Entries Gallery';
+  static const String competitionRules = 'Official Competition Rules';
+  static const String competitionRulesTitle = 'Competition & Giveaway Rules';
+  static const String viewOfficialRules = 'View Official Rules';
+  static const String appleDisclaimer =
+      'Apple Inc. is not a sponsor of, and is not involved in any way with, any competitions, giveaways, prize draws or sweepstakes offered through the Un4seen Syndicate app.';
+  static const String noPurchaseNecessary =
+      'NO PURCHASE NECESSARY TO ENTER OR WIN';
 
   // Giveaway Strings
   static const String winEveryWeekTitle = 'Win Every Week for 52 Weeks 🚨';

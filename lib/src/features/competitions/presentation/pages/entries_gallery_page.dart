@@ -8,7 +8,16 @@ class EntriesGalleryPage extends StatelessWidget {
     final controller = Get.find<CompetitionsController>();
 
     return Scaffold(
-      appBar: AppBar(title: Text(AppStaticStrings.entriesGallery.tr)),
+      appBar: AppBar(
+        title: Text(AppStaticStrings.entriesGallery.tr),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.rule_folder_outlined),
+            tooltip: 'Competition Rules',
+            onPressed: () => context.push(AppRoutes.competitionRules),
+          ),
+        ],
+      ),
       body: Obx(() {
         if (controller.isGalleryLoading.value) {
           return _buildShimmer(context);
@@ -86,6 +95,67 @@ class EntriesGalleryPage extends StatelessWidget {
                             ),
                           ],
                         ),
+                      ),
+                      PopupMenuButton<String>(
+                        icon: const Icon(
+                          Icons.more_vert,
+                          color: Colors.white70,
+                          size: 20,
+                        ),
+                        onSelected: (value) {
+                          if (value == 'report') {
+                            UgcModerationHelper.showReportDialog(
+                              context,
+                              contentId: entry.id,
+                              contentType: 'Design Entry',
+                              authorName: entry.user.fullName,
+                            );
+                          } else if (value == 'block') {
+                            UgcModerationHelper.showBlockUserDialog(
+                              context,
+                              userId: entry.user.id,
+                              userName: entry.user.fullName,
+                              onBlocked: () {
+                                controller.entries.removeWhere(
+                                  (e) => e.user.id == entry.user.id,
+                                );
+                              },
+                            );
+                          }
+                        },
+                        itemBuilder: (context) => [
+                          const PopupMenuItem(
+                            value: 'report',
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.flag_outlined,
+                                  size: 18,
+                                  color: Colors.black87,
+                                ),
+                                SizedBox(width: 8),
+                                Text('Report Design'),
+                              ],
+                            ),
+                          ),
+                          const PopupMenuItem(
+                            value: 'block',
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.block,
+                                  size: 18,
+                                  color: AppColors.kRedColor,
+                                ),
+                                SizedBox(width: 8),
+                                Text(
+                                  'Block User',
+                                  style: TextStyle(color: AppColors.kRedColor),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),

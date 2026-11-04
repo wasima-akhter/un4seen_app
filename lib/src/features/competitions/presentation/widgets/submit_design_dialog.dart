@@ -184,11 +184,36 @@ class _SubmitDesignDialogState extends State<SubmitDesignDialog> {
                 ),
               ),
               space12H,
-              const CustomText(
-                'By submitting, you grant Un4seen rights to feature your design.',
-                color: Colors.white,
-                fontSize: 10,
-                maxLines: 2,
+              ButtonTapWidget(
+                onTap: () => context.push(AppRoutes.competitionRules),
+                child: Center(
+                  child: RichText(
+                    textAlign: TextAlign.center,
+                    text: const TextSpan(
+                      text: 'By submitting, you agree to the ',
+                      style: TextStyle(color: Colors.white70, fontSize: 11),
+                      children: [
+                        TextSpan(
+                          text: 'Official Competition Rules',
+                          style: TextStyle(
+                            color: AppColors.kPrimaryColor,
+                            fontWeight: FontWeight.bold,
+                            decoration: TextDecoration.underline,
+                          ),
+                        ),
+                        TextSpan(
+                          text:
+                              '.\nApple Inc. is not a sponsor of, and is not involved in any way with, any competitions or prize draws.',
+                          style: TextStyle(
+                            color: Colors.white54,
+                            fontSize: 10,
+                            fontStyle: FontStyle.italic,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
             ],
           ),

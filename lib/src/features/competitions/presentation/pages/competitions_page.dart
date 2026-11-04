@@ -28,7 +28,7 @@ class CompetitionsPage extends StatelessWidget {
                     text: AppStaticStrings.designUploadVoteWin.tr,
                     style: const TextStyle(
                       fontWeight: FontWeight.normal,
-                      fontSize: 14,
+                      fontSize: 12,
                       color: AppColors.kTextColor,
                     ),
                   ),
@@ -38,6 +38,37 @@ class CompetitionsPage extends StatelessWidget {
           ],
         ),
         actions: [
+          ButtonTapWidget(
+            onTap: () => context.push(AppRoutes.competitionRules),
+            child: Container(
+              margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppColors.kPrimaryColor.withValues(alpha: 0.15),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: AppColors.kPrimaryColor.withValues(alpha: 0.5),
+                ),
+              ),
+              child: const Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.gavel_outlined,
+                    size: 14,
+                    color: AppColors.kPrimaryColor,
+                  ),
+                  SizedBox(width: 4),
+                  CustomText(
+                    'Rules',
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.kPrimaryColor,
+                  ),
+                ],
+              ),
+            ),
+          ),
           ButtonTapWidget(
             onTap: () {
               if (Get.isRegistered<NavigationController>()) {
@@ -66,6 +97,10 @@ class CompetitionsPage extends StatelessWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // ── Permanent Competition Rules & Apple Disclaimer Banner ──
+                _buildPermanentRulesBanner(context),
+                space12H,
+
                 // Active Competitions
                 if (controller.activeComps.isNotEmpty) ...[
                   CustomText(
@@ -117,7 +152,7 @@ class CompetitionsPage extends StatelessWidget {
                 if (controller.activeComps.isEmpty &&
                     controller.upcomingComps.isEmpty &&
                     controller.endedComps.isEmpty) ...[
-                  const SizedBox(height: 80),
+                  const SizedBox(height: 60),
                   Center(
                     child: Column(
                       children: [
@@ -131,6 +166,42 @@ class CompetitionsPage extends StatelessWidget {
                           'No competitions available',
                           color: AppColors.kSecondaryTextColor,
                         ),
+                        space16H,
+                        ButtonTapWidget(
+                          onTap: () => context.push(AppRoutes.competitionRules),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 8,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.kPrimaryColor.withValues(
+                                alpha: 0.12,
+                              ),
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(
+                                color: AppColors.kPrimaryColor,
+                              ),
+                            ),
+                            child: const Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.gavel_outlined,
+                                  size: 14,
+                                  color: AppColors.kPrimaryColor,
+                                ),
+                                SizedBox(width: 6),
+                                CustomText(
+                                  'View Official Competition Rules',
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.kPrimaryColor,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -139,10 +210,132 @@ class CompetitionsPage extends StatelessWidget {
                 space8H,
                 const HowItWorksWidget(),
                 space8H,
+
+                // Permanent Bottom Rules Link
+                ButtonTapWidget(
+                  onTap: () => context.push(AppRoutes.competitionRules),
+                  child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 12,
+                      horizontal: 16,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.kPrimaryDarkColor3,
+                      borderRadius: BorderRadius.circular(appRadius16),
+                      border: Border.all(
+                        color: AppColors.kPrimaryColor.withValues(alpha: 0.4),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          Icons.rule_folder_outlined,
+                          color: AppColors.kPrimaryColor,
+                          size: 18,
+                        ),
+                        space8W,
+                        CustomText(
+                          AppStaticStrings.competitionRules.tr,
+                          color: Colors.white,
+                          fontSize: 13,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        space4W,
+                        const Icon(
+                          Icons.chevron_right,
+                          color: Colors.white70,
+                          size: 16,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                space16H,
               ],
             );
           }),
         ),
+      ),
+    );
+  }
+
+  Widget _buildPermanentRulesBanner(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppColors.kPrimaryDarkColor3,
+        borderRadius: BorderRadius.circular(appRadius16),
+        border: Border.all(
+          color: AppColors.kPrimaryColor.withValues(alpha: 0.5),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: AppColors.kPrimaryColor.withValues(alpha: 0.25),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const Icon(
+                  Icons.verified_user_outlined,
+                  color: AppColors.kPrimaryColor,
+                  size: 18,
+                ),
+              ),
+              space8W,
+              const Expanded(
+                child: CustomText(
+                  "Official Competition Rules",
+                  fontWeight: FontWeight.bold,
+                  fontSize: 14,
+                  color: Colors.white,
+                ),
+              ),
+              ButtonTapWidget(
+                onTap: () => context.push(AppRoutes.competitionRules),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.kPrimaryColor,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      CustomText(
+                        "View Rules",
+                        color: Colors.white,
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      Icon(Icons.chevron_right, size: 14, color: Colors.white),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          space8H,
+          CustomText(
+            "\"Apple Inc. is not a sponsor of, and is not involved in any way with, any competitions, giveaways, prize draws or sweepstakes offered through the Un4seen Syndicate app.\"",
+            fontSize: 11,
+
+            style: Theme.of(context).textTheme.labelMedium!.copyWith(
+              fontStyle: FontStyle.italic,
+              height: 1.4,
+              color: Colors.white70,
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -29,6 +29,7 @@ class AppRoutes {
   static const String aboutUs = '/about-us';
   static const String privacyPolicy = '/privacy-policy';
   static const String termsAndConditions = '/terms-and-conditions';
+  static const String competitionRules = '/competition-rules';
   static const String bikeGallery = '/bike-gallery';
   static const String addNewBike = '/add-new-bike';
   static const String singleBikeDetails = '/single-bike-details';

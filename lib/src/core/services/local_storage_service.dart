@@ -5,6 +5,7 @@ class LocalStorageService {
   static const String _refreshTokenKey = 'refresh_token';
   static const String _lastViewedAnnouncementIdKey =
       'last_viewed_announcement_id';
+  static const String _blockedUsersKey = 'blocked_user_ids';
 
   late SharedPreferences _prefs;
 
@@ -27,6 +28,21 @@ class LocalStorageService {
   Future<void> saveLastViewedAnnouncementId(String id) async {
     await _prefs.setString(_lastViewedAnnouncementIdKey, id);
   }
+
+  List<String> get blockedUserIds =>
+      _prefs.getStringList(_blockedUsersKey) ?? <String>[];
+
+  Future<void> blockUser(String userId) async {
+    final list = blockedUserIds.toSet()..add(userId);
+    await _prefs.setStringList(_blockedUsersKey, list.toList());
+  }
+
+  Future<void> unblockUser(String userId) async {
+    final list = blockedUserIds.toSet()..remove(userId);
+    await _prefs.setStringList(_blockedUsersKey, list.toList());
+  }
+
+  bool isUserBlocked(String userId) => blockedUserIds.contains(userId);
 
   Future<void> clear() async {
     await _prefs.remove(_accessTokenKey);

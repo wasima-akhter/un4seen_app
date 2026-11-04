@@ -17,6 +17,8 @@ import 'package:un4seen/src/core/services/socket_service.dart';
 import 'package:un4seen/src/features/stories/data/models/music_model.dart';
 import 'package:un4seen/src/features/stories/data/models/story_model.dart';
 
+import '../../../../core/services/local_storage_service.dart';
+
 class StoryController extends GetxController {
   final RxBool isSoundOn = true.obs;
   final RxBool isLiked = false.obs;
@@ -120,9 +122,14 @@ class StoryController extends GetxController {
 
   List<StoryModel> get allStories {
     final List<StoryModel> combined = [];
+    final blockedIds = Get.find<LocalStorageService>().blockedUserIds;
     combined.addAll(myStories);
     combined.addAll(
-      stories.where((s) => !myStories.any((ms) => ms.id == s.id)),
+      stories.where(
+        (s) =>
+            !myStories.any((ms) => ms.id == s.id) &&
+            !blockedIds.contains(s.user.id),
+      ),
     );
     return combined;
   }

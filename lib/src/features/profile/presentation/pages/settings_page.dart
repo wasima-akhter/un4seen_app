@@ -163,6 +163,15 @@ class SettingsPage extends StatelessWidget {
                 ),
                 onTap: () => context.push(AppRoutes.termsAndConditions),
               ),
+              ProfileMenuTile(
+                title: AppStaticStrings.competitionRules.tr,
+                iconWidget: const Icon(
+                  Icons.gavel_outlined,
+                  color: AppColors.kPrimaryColor,
+                  size: 20,
+                ),
+                onTap: () => context.push(AppRoutes.competitionRules),
+              ),
               // const SizedBox(height: 8),
               ProfileMenuTile(
                 title: AppStaticStrings.deleteAccount.tr,
