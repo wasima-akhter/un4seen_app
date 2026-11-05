@@ -174,7 +174,7 @@ class _SubmitProofDialogState extends State<SubmitProofDialog> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           CustomText(
-                            "Claim Your Shred Points",
+                            "Claim Your Shared Points",
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
                             fontSize: 14,

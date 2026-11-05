@@ -212,7 +212,7 @@ class BikeOfTheWeekWidget extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
 
-                // Bonus Shred Points Awarded Pill
+                // Bonus Shared Points Awarded Pill
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(vertical: 10),
@@ -230,7 +230,7 @@ class BikeOfTheWeekWidget extends StatelessWidget {
                       ),
                       space8W,
                       CustomText(
-                        AppStaticStrings.bonusShredPointsAwarded.tr,
+                        AppStaticStrings.bonusSharedPointsAwarded.tr,
                         color: AppColors.kPrimaryColor,
                         fontWeight: FontWeight.bold,
                         fontSize: 12,

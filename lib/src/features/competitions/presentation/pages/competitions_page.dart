@@ -38,37 +38,37 @@ class CompetitionsPage extends StatelessWidget {
           ],
         ),
         actions: [
-          ButtonTapWidget(
-            onTap: () => context.push(AppRoutes.competitionRules),
-            child: Container(
-              margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: AppColors.kPrimaryColor.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: AppColors.kPrimaryColor.withValues(alpha: 0.5),
-                ),
-              ),
-              child: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.gavel_outlined,
-                    size: 14,
-                    color: AppColors.kPrimaryColor,
-                  ),
-                  SizedBox(width: 4),
-                  CustomText(
-                    'Rules',
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.kPrimaryColor,
-                  ),
-                ],
-              ),
-            ),
-          ),
+          // ButtonTapWidget(
+          //   onTap: () => context.push(AppRoutes.competitionRules),
+          //   child: Container(
+          //     margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+          //     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          //     decoration: BoxDecoration(
+          //       color: AppColors.kPrimaryColor.withValues(alpha: 0.15),
+          //       borderRadius: BorderRadius.circular(20),
+          //       border: Border.all(
+          //         color: AppColors.kPrimaryColor.withValues(alpha: 0.5),
+          //       ),
+          //     ),
+          //     child: const Row(
+          //       mainAxisSize: MainAxisSize.min,
+          //       children: [
+          //         Icon(
+          //           Icons.gavel_outlined,
+          //           size: 14,
+          //           color: AppColors.kPrimaryColor,
+          //         ),
+          //         SizedBox(width: 4),
+          //         CustomText(
+          //           'Rules',
+          //           fontSize: 12,
+          //           fontWeight: FontWeight.bold,
+          //           color: AppColors.kPrimaryColor,
+          //         ),
+          //       ],
+          //     ),
+          //   ),
+          // ),
           ButtonTapWidget(
             onTap: () {
               if (Get.isRegistered<NavigationController>()) {

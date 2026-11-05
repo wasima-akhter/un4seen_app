@@ -129,7 +129,7 @@ class _PointsPageState extends State<PointsPage> {
                         fontWeight: FontWeight.bold,
                       ),
                       CustomText(
-                        AppStaticStrings.stackShredPoints.tr,
+                        AppStaticStrings.stackSharedPoints.tr,
                         fontSize: 12,
                         color: AppColors.kSecondaryTextColor,
                       ),

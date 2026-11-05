@@ -36,13 +36,13 @@ class PointsBalanceCardWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Image.asset(AppImages.pointImage, height: 60),
-              // "Your Shred Points Balance" row
+              // "Your Shared Points Balance" row
               Row(
                 children: [
                   SvgPicture.asset(AppIcons.pointsEarned, height: 18),
                   const SizedBox(width: 6),
                   Text(
-                    AppStaticStrings.yourShredPointsBalance.tr,
+                    AppStaticStrings.yourSharedPointsBalance.tr,
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.85),
                       fontSize: 13,

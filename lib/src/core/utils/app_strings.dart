@@ -25,7 +25,7 @@ class AppStaticStrings {
   static const String details = 'Details';
   static const String continueWithGuest = 'Continue as guest';
   static const String getStarted = 'Get Started';
-  static const String yourShredPointsBalance = 'Your Shared Points Balance';
+  static const String yourSharedPointsBalance = 'Your Shared Points Balance';
   static const String messageUn4seen = 'Message User';
   static const String myBikeProfile = 'My Bike Profile';
   static const String createAccount = 'Create Account';
@@ -142,11 +142,11 @@ class AppStaticStrings {
   static const String hubstickers = '25pc Hubstickers pack';
   static const String forkWraps = 'Fork Wraps';
   static const String recentWeeklyWinners = 'Recent Weekly Winners';
-  static const String keepShredding = 'Keep shredding!';
+  static const String keepSharedding = 'Keep shredding!';
   static const String newStoriesPosted = 'New stories posted';
   static const String checkOutLatestStories = 'Check out the latest Stories';
-  static const String bonusShredPointsAwarded =
-      '+500 Bonus Shred Points Awarded';
+  static const String bonusSharedPointsAwarded =
+      '+500 Bonus Shared Points Awarded';
   static const String customBuild = 'Custom Build';
 
   // Profile Section
@@ -168,17 +168,18 @@ class AppStaticStrings {
   static const String startAnnualSubscription = 'Start Annual Subscription';
   static const String startWeeklySubscription = 'Start 1-Week Subscription';
   static const String rideProfile = 'Ride Profile';
-  static const String pointsBalance = 'Your Shred Points Balance';
-  static const String shredPoints = 'Shred Points';
+  static const String pointsBalance = 'Your Shared Points Balance';
+  static const String shredPoints = 'Shared Points';
   static const String earnPointsUnlockRewards =
       'Earn points, unlock rewards (Points do not expire)';
-  static const String dailyLoginRedeem = 'Daily login to redeem Shred Points';
+  static const String dailyLoginRedeem = 'Daily login to redeem Shared Points';
   static const String claimLoginPoints = 'Claim Login Points';
   static const String earnPoints = 'Earn Points';
-  static const String stackShredPoints = 'Stack Shred Points & Get Rewarded 🚀';
+  static const String stackSharedPoints =
+      'Stack Shared Points & Get Rewarded 🚀';
   static const String shareUn4seen = 'Share Un4seen';
   static const String createPostSocial =
-      'Create a post on your social media\'s, tag @un4seendecals, show off your bike and your Un4seen products. Head there via the links below to earn your Shred Points.';
+      'Create a post on your social media\'s, tag @un4seendecals, show off your bike and your Un4seen products. Head there via the links below to earn your Shared Points.';
   static const String referralBonus = 'Referral Bonus';
   static const String referralBonusDesc = '+\$10 Dollars Store Credit';
   static const String followLikeSocials = 'Upload your post & claim points';

@@ -328,7 +328,7 @@ class HomePage extends StatelessWidget {
                         icon: AppIcons.badge,
                         title:
                             "+${homeData.thisWeekStats!.pointsEarned} points earned",
-                        subtitle: AppStaticStrings.keepShredding.tr,
+                        subtitle: AppStaticStrings.keepSharedding.tr,
                       ),
                     ),
                     space8H,

@@ -36,37 +36,37 @@ class GiveawayPage extends StatelessWidget {
           ],
         ),
         actions: [
-          ButtonTapWidget(
-            onTap: () => context.push(AppRoutes.competitionRules),
-            child: Container(
-              margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: AppColors.kPrimaryColor.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: AppColors.kPrimaryColor.withValues(alpha: 0.4),
-                ),
-              ),
-              child: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.gavel_outlined,
-                    size: 14,
-                    color: AppColors.kPrimaryColor,
-                  ),
-                  SizedBox(width: 4),
-                  CustomText(
-                    'Rules',
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.kPrimaryColor,
-                  ),
-                ],
-              ),
-            ),
-          ),
+          // ButtonTapWidget(
+          //   onTap: () => context.push(AppRoutes.competitionRules),
+          //   child: Container(
+          //     margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+          //     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          //     decoration: BoxDecoration(
+          //       color: AppColors.kPrimaryColor.withValues(alpha: 0.12),
+          //       borderRadius: BorderRadius.circular(20),
+          //       border: Border.all(
+          //         color: AppColors.kPrimaryColor.withValues(alpha: 0.4),
+          //       ),
+          //     ),
+          //     child: const Row(
+          //       mainAxisSize: MainAxisSize.min,
+          //       children: [
+          //         Icon(
+          //           Icons.gavel_outlined,
+          //           size: 14,
+          //           color: AppColors.kPrimaryColor,
+          //         ),
+          //         SizedBox(width: 4),
+          //         CustomText(
+          //           'Rules',
+          //           fontSize: 12,
+          //           fontWeight: FontWeight.bold,
+          //           color: AppColors.kPrimaryColor,
+          //         ),
+          //       ],
+          //     ),
+          //   ),
+          // ),
         ],
       ),
       body: RefreshIndicator(
@@ -187,28 +187,28 @@ class GiveawayPage extends StatelessWidget {
                             ),
                           ),
                           const Spacer(),
-                          GestureDetector(
-                            onTap: () =>
-                                context.push(AppRoutes.competitionRules),
-                            child: const Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.gavel_outlined,
-                                  color: AppColors.kPrimaryColor,
-                                  size: 14,
-                                ),
-                                SizedBox(width: 4),
-                                CustomText(
-                                  "Rules & Terms",
-                                  color: AppColors.kPrimaryColor,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
-                                  decoration: TextDecoration.underline,
-                                ),
-                              ],
-                            ),
-                          ),
+                          // GestureDetector(
+                          //   onTap: () =>
+                          //       context.push(AppRoutes.competitionRules),
+                          //   child: const Row(
+                          //     mainAxisSize: MainAxisSize.min,
+                          //     children: [
+                          //       Icon(
+                          //         Icons.gavel_outlined,
+                          //         color: AppColors.kPrimaryColor,
+                          //         size: 14,
+                          //       ),
+                          //       SizedBox(width: 4),
+                          //       CustomText(
+                          //         "Rules & Terms",
+                          //         color: AppColors.kPrimaryColor,
+                          //         fontSize: 12,
+                          //         fontWeight: FontWeight.bold,
+                          //         decoration: TextDecoration.underline,
+                          //       ),
+                          //     ],
+                          //   ),
+                          // ),
                         ],
                       ),
                       space12H,
