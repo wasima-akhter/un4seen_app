@@ -14,18 +14,29 @@ class CustomSnackbar {
   }
 
   static void _show(String message, Color color) {
-    messengerKey.currentState?.showSnackBar(
-      SnackBar(
-        content: Text(
-          message,
-          style: const TextStyle(color: Colors.white, fontSize: 14),
+    if (messengerKey.currentState != null) {
+      messengerKey.currentState?.showSnackBar(
+        SnackBar(
+          content: Text(
+            message,
+            style: const TextStyle(color: Colors.white, fontSize: 14),
+          ),
+          backgroundColor: color,
+          behavior: SnackBarBehavior.floating,
+          margin: const EdgeInsets.all(12),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          duration: const Duration(seconds: 4),
         ),
+      );
+    } else {
+      Get.rawSnackbar(
+        message: message,
         backgroundColor: color,
-        behavior: SnackBarBehavior.floating,
+        duration: const Duration(seconds: 4),
+        snackPosition: SnackPosition.BOTTOM,
         margin: const EdgeInsets.all(12),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        duration: const Duration(seconds: 3),
-      ),
-    );
+        borderRadius: 8,
+      );
+    }
   }
 }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:dio/dio.dart';
 import 'package:get/get.dart' as getx;
 import 'package:un4seen/src/features/profile/data/models/profile_model.dart';
 import '../../../../core/services/local_storage_service.dart';
@@ -80,7 +81,10 @@ class AuthController extends getx.GetxController {
 
       String token = '';
       try {
-        token = await FirebaseMessaging.instance.getToken() ?? '';
+        token = await FirebaseMessaging.instance
+                .getToken()
+                .timeout(const Duration(seconds: 3), onTimeout: () => null) ??
+            '';
       } catch (e) {
         print('Error getting FCM token: $e');
       }
@@ -114,6 +118,28 @@ class AuthController extends getx.GetxController {
     } catch (e) {
       status.value = AuthStatus.error;
       print('Hard Error at login: $e');
+
+      String errorMessage = 'Unable to sign in. Please try again.';
+      if (e is DioException) {
+        if (e.response?.data is Map &&
+            e.response?.data['message'] != null &&
+            e.response?.data['message'].toString().isNotEmpty == true) {
+          errorMessage = e.response?.data['message'].toString() ?? errorMessage;
+        } else if (e.type == DioExceptionType.connectionTimeout ||
+            e.type == DioExceptionType.receiveTimeout ||
+            e.type == DioExceptionType.sendTimeout) {
+          errorMessage =
+              'Connection timed out. Please check your internet connection.';
+        } else if (e.type == DioExceptionType.connectionError) {
+          errorMessage =
+              'Cannot reach server. Please check your internet connection.';
+        } else if (e.response?.statusCode != null &&
+            e.response!.statusCode! >= 500) {
+          errorMessage =
+              'Server is currently unavailable (Error ${e.response?.statusCode}). Please try again shortly.';
+        }
+      }
+      CustomSnackbar.showError(errorMessage);
     }
   }
 
